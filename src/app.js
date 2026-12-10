@@ -6,10 +6,15 @@ const app = express();
 
 const PORT = 3000;
 
-// Serve the frontend webpage
+// Serve frontend files
 app.use(express.static(path.join(__dirname, '../public')));
 
-// Start the application
-app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Application running on port ${PORT}`);
-});
+// Start server only when running this file directly
+if (require.main === module) {
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Application running on port ${PORT}`);
+    });
+}
+
+// Export application for testing
+module.exports = app;
