@@ -1,0 +1,43 @@
+name: NodeJS App
+
+on: 
+ push: 
+  branches:
+    - main
+
+jobs:
+  test-build-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup NodeJs
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Tests
+        run: npm test
+
+      - name: Docker Login
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
+      - name: Build the Image
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/nodejs-app:latest
+
+      - name: Push the Image
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/nodejs-app:latest
+        
+
+          
+
+        
