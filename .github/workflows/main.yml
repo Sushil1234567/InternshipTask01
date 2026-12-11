@@ -32,7 +32,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
       - name: Build the Image
-        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/nodejs-app:latest
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/nodejs-app:latest .
 
       - name: Push the Image
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/nodejs-app:latest
