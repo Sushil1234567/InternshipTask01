@@ -26,7 +26,9 @@ jobs:
         run: npm test
 
   build:
+   needs: test
    runs-on: ubuntu-latest
+   
    
    steps:
    - name: Docker Login
@@ -39,7 +41,9 @@ jobs:
      run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/nodejs-app:latest .
 
   push:
+   needs: build
    runs-on: ubuntu-latest
+ 
    
    steps:
      - name: Push the Image
