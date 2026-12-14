@@ -1,2 +1,2 @@
 # InternshipTask01
-Automate Code Deployment Using CI/CD Pipeline (GitHub Actions)
+This repo is to Automate Code Deployment Using CI/CD Pipeline (GitHub Actions)
